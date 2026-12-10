@@ -6,10 +6,10 @@ import {
   GithubIcon,
 } from "./BrandIcons";
 
-const WHATSAPP_URL = "https://wa.me/03354679492";
+const WHATSAPP_URL = "https://wa.me/923354679492";
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/", icon: GithubIcon },
+  { label: "GitHub", href: "https://github.com/Awaiz11", icon: GithubIcon },
 ];
 
 const channels = [

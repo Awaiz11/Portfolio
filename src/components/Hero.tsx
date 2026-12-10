@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Reveal, { useInView } from "./Reveal";
 import WhatsAppIcon from "./WhatsAppIcon";
 
-const WHATSAPP_URL = "https://wa.me/03354679492";
+const WHATSAPP_URL = "https://wa.me/923354679492";
 
 const stats = [
   { value: "02+", label: "Years of experience" },
