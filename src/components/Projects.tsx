@@ -4,6 +4,17 @@ import SectionLabel from "./SectionLabel";
 
 const projects = [
   {
+    title: "Angeethi",
+    subtitle: "Karahi Restaurant, Lahore",
+    year: "2026",
+    image: "/images/project-angeethi.jpg",
+    alt: "Angeethi restaurant website with a Lahori karahi, naan, raita and seekh kebab on a dark wood table",
+    description:
+      "A concept site for a Lahori karahi restaurant — a 3D karahi that cooks step by step as you scroll, family deals, a basket that writes the order for WhatsApp and table booking for the hall or rooftop.",
+    tags: ["HTML/CSS/JS", "3D Animation", "Restaurant"],
+    link: "https://angeethi-restaurant-ochre.vercel.app/",
+  },
+  {
     title: "Singhaar",
     subtitle: "Beauty Salon, Lahore",
     year: "2026",
