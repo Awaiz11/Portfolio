@@ -1,13 +1,13 @@
+import ScrollProgress from "./components/ScrollProgress";
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
+import Hero from "./WebHero";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Skills from "./components/Skills";
-import Projects from "./components/Projects";
+import Projects from "./WorkShowcase";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
-import ScrollProgress from "./components/ScrollProgress";
 
 export default function App() {
   return (
@@ -16,10 +16,11 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <About />
-        <Skills />
         <Projects />
+        <Marquee />
+        <Skills />
+        <About />
+
         <Contact />
       </main>
       <Footer />
