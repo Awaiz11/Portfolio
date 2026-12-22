@@ -91,6 +91,11 @@ export default function App(){
  .skip{position:fixed;top:-100px;left:1rem;z-index:9999;padding:12px 20px;background:#211e19;color:white}
  .skip:focus{top:10px}
  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+ #top [class~="text-[#3C3C3C]"]{color:#aaa}
+ #top [class~="bg-[#007ACC]"]{background-color:#00568e}
+ #top [class~="text-[#6A9955]"]{color:#93bf7e}
+ main .tabular-nums.text-terracotta{color:#924326}
+ main .bg-parchment span.whitespace-nowrap{color:#574f45}
  .case[open]{width:100%}
  summary{min-height:44px;line-height:1.5}
  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}}
