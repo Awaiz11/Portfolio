@@ -21,6 +21,12 @@ const wrap="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-10 md:py-20"
 const title="my-7 text-4xl font-bold tracking-tight md:text-6xl";
 const accent="font-serif font-normal italic text-terracotta-deep";
 const linkedin="https://www.linkedin.com/in/aawaiz-ijaz-dev/";
+const cases: Record<string,string[]> = {
+ Angeethi:["A visitor who knows what to order should be able to skip the cooking animation.","I separated the scroll sequence from the menu. Family deals have their own entry point, and the basket collects items before opening WhatsApp.","Diners can review a prepared order in WhatsApp or switch to a separate reservation flow for the hall or rooftop."],
+ Singhaar:["A bride comparing packages needs different information from someone booking a quick salon visit.","I grouped everyday services in a tabbed price list and put bridal options side by side. The booking flow asks for an appointment time or wedding date.","The client can choose the right type of visit and take those details into WhatsApp without retyping the request."],
+ NexaFlow:["A restaurant owner needs to judge whether a design fits their business before commissioning a site.","I paired the preview offer with working examples. Visitors can switch industries in the preview, visit a full site and check pricing.","The enquiry link opens WhatsApp with the preview request prepared. The owner can add their business details before sending."],
+ Ledgerly:["A dashboard needs to support both a quick balance check and a closer review of individual payments.","I made the summary figures the first visual stop and kept the transaction details in a separate group beneath them.","Readers can move from a financial overview to individual entries on the same screen."]
+};
 const work = [
  ["Angeethi","Restaurant concept · 3D animation","angeethi-restaurant-ochre","A 3D karahi cooks as visitors scroll. I kept ordering separate from the animation so diners can build a basket and send it to the restaurant through WhatsApp.","#52241b","#ffce90","01"],
  ["Singhaar","Salon concept · Next.js","singhaar-salon","Bridal packages are hard to compare across separate pages. I placed them side by side and let visitors request a booking by wedding date or appointment time.","#ecd4cd","#64242b","02"],
@@ -34,11 +40,15 @@ function Projects(){
  return <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-10">
  <Label id="work" />
  <h2 className="my-7 text-4xl font-bold tracking-tight md:text-6xl">Design choices <i className="font-serif font-normal text-terracotta-deep">in practice.</i></h2>
- <div className="grid gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg])=>
- <a key={slug} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noreferrer" className="group flex flex-col transition-transform motion-safe:hover:-translate-y-1 rounded-3xl p-6 sm:p-9" style={{background:bg,color:fg}}>
- <div className="flex justify-between text-sm">{kind}<ArrowUpRight className="transition-transform group-hover:translate-x-1"/></div>
+ <div className="grid items-start gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg])=>
+ <article key={slug} className="flex flex-col rounded-3xl p-6 sm:p-9" style={{background:bg,color:fg}}>
+ <div className="flex justify-between text-sm">{kind}</div>
  <h3 className="mt-10 mb-4 font-serif text-4xl sm:text-5xl">{name}</h3>
- <p className="mb-7 max-w-lg leading-relaxed">{copy}</p><span className="mt-auto text-sm font-bold underline underline-offset-4">Visit site ↗</span></a>)}</div>
+ <p className="mb-7 max-w-lg leading-relaxed">{copy}</p><div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/25 pt-3 text-sm font-bold">
+ <a className="inline-flex items-center gap-1 py-3 underline underline-offset-4" aria-label={'Visit '+name+' in a new tab'} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer">Visit site <ArrowUpRight size={16}/></a>
+ <details className="case"><summary className="cursor-pointer py-3" aria-label={name+' case study'}>Case study</summary>
+ {cases[name].map((text,i)=><div key={i} className="mt-4"><h4 className="uppercase tracking-widest text-xs">{['Challenge','Design approach','User flow'][i]}</h4><p className="mt-2 text-base font-normal leading-relaxed">{text}</p></div>)}</details>
+ </div></article>)}</div>
  <details className="mt-6 border-y border-line py-5"><summary className="cursor-pointer font-semibold">Explore {more.length} more projects</summary>
  <div className="mt-5 grid gap-x-10 sm:grid-cols-2">{more.map(([name,slug])=><a key={slug} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noreferrer" className="flex justify-between border-t border-line py-4 hover:text-terracotta-deep">{name}<ArrowUpRight size={18}/></a>)}</div></details>
 </section>
@@ -57,7 +67,7 @@ function Expertise(){
 function About(){
  return <section id="about" className={wrap}><Label id="about"/>
  <div className="mt-8 grid items-center gap-8 lg:grid-cols-5 lg:gap-16">
- <figure className="overflow-hidden rounded-3xl bg-[#dfc5a6] lg:col-span-2"><img src="/images/profile-cutout.png" alt="Aawaiz Ijaz" loading="lazy" className="aspect-[5/4] w-full object-cover object-top sm:aspect-[5/4] lg:aspect-[4/5]"/></figure>
+ <figure className="overflow-hidden rounded-3xl bg-[#dfc5a6] lg:col-span-2"><img src="/images/profile-cutout.png" alt="Aawaiz Ijaz" decoding="async" loading="lazy" className="aspect-[5/4] w-full object-cover object-top sm:aspect-[5/4] lg:aspect-[4/5]"/></figure>
  <div className="lg:col-span-3"><h2 className="text-4xl font-bold tracking-tight md:text-5xl">I’m <em className={accent}>Aawaiz Ijaz.</em></h2>
  <p className="my-6 text-lg leading-relaxed">I work with international clients from Lahore, Pakistan. I design for the person trying to compare prices, choose a service and book it on a phone. My work covers both the interface in Figma and the code behind it.</p>
  <h3 className="mb-4 text-xl font-bold">Experience</h3>
@@ -65,7 +75,7 @@ function About(){
  ["Nov 2024 – Present","Freelance UI/UX Designer & Frontend Developer","I take projects from client briefs and Figma prototypes to responsive websites on Vercel. I also run NexaFlow, a web design service for small businesses."],
  ["2024 – 2025","Web Designer · Beaconhouse School System","I redesigned school web pages to simplify navigation and created digital assets for the website and marketing campaigns."]
  ].map(([date,role,copy])=><article key={role} className="border-t border-line py-5"><p className="text-sm font-semibold text-terracotta-deep">{date}</p><h4 className="my-2 text-lg font-bold">{role}</h4><p className="leading-relaxed text-ink-soft">{copy}</p></article>)}
- <p className="border-t border-line pt-4 text-sm">MERN Stack Development · NexSkill / NAVTTC · Grade A · 2024</p>
+ <p className="border-t border-line pt-4 text-sm"><strong>Training</strong> · MERN Stack Development · NexSkill / NAVTTC · Grade A · 2024</p><p className="mt-3 text-sm"><strong>Competition</strong> · UI/UX participant · SOFTEC 2026 · FAST-NUCES Lahore</p>
  </div></div></section>
 }
 function Contact(){
@@ -77,5 +87,12 @@ function Contact(){
  <a href={resume} download="Muhammad-Aawaiz-Ijaz-CV.pdf" className="rounded-full bg-cream px-5 py-3 text-sm font-bold text-ink">Download CV ↓</a></div></div></section>
 }
 export default function App(){
- return <div className="grain min-h-screen bg-cream font-sans text-ink antialiased"><ScrollProgress/><Nav/><main><Hero/>{sections.map(({id,Content})=><Content key={id}/>)}</main><Footer/><WhatsAppFloat/></div>
+ return <div className="grain min-h-screen bg-cream font-sans text-ink antialiased"><ScrollProgress/><a className="skip" href="#content">Skip to content</a><style>{`
+ .skip{position:fixed;top:-100px;left:1rem;z-index:9999;padding:12px 20px;background:#211e19;color:white}
+ .skip:focus{top:10px}
+ :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+ .case[open]{width:100%}
+ summary{min-height:44px;line-height:1.5}
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}}
+ `}</style><Nav/><main id="content" tabIndex={-1}><Hero/>{sections.map(({id,Content})=><Content key={id}/>)}</main><Footer/><WhatsAppFloat/></div>
 }
