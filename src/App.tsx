@@ -22,33 +22,35 @@ const title="my-7 text-4xl font-bold tracking-tight md:text-6xl";
 const accent="font-serif font-normal italic text-terracotta-deep";
 const linkedin="https://www.linkedin.com/in/aawaiz-ijaz-dev/";
 const cases: Record<string,string[]> = {
- Angeethi:["A visitor who knows what to order should be able to skip the cooking animation.","I separated the scroll sequence from the menu. Family deals have their own entry point, and the basket collects items before opening WhatsApp.","Diners can review a prepared order in WhatsApp or switch to a separate reservation flow for the hall or rooftop."],
- Singhaar:["A bride comparing packages needs different information from someone booking a quick salon visit.","I grouped everyday services in a tabbed price list and put bridal options side by side. The booking flow asks for an appointment time or wedding date.","The client can choose the right type of visit and take those details into WhatsApp without retyping the request."],
- NexaFlow:["A restaurant owner needs to judge whether a design fits their business before commissioning a site.","I paired the preview offer with working examples. Visitors can switch industries in the preview, visit a full site and check pricing.","The enquiry link opens WhatsApp with the preview request prepared. The owner can add their business details before sending."],
- Ledgerly:["A dashboard needs to support both a quick balance check and a closer review of individual payments.","I made the summary figures the first visual stop and kept the transaction details in a separate group beneath them.","Readers can move from a financial overview to individual entries on the same screen."]
+ "Għajn":["A price list and a few photos don’t tell a visitor what a day on the water is like.","I built one continuous 3D route instead of separate photo sections. Visitors paint the boat first, so the one they follow down the page is their own.","After the journey they compare three trips, choose a wind to see which coast is calm that day, then fill in a short booking form."],
+ Iruvai:["A guest choosing a villa on a far-off island can’t walk around first, and separate photos don’t show how the place fits together.","I joined the arrival, the villa and the reef into one 3D scene. The water changes colour with depth, and the villa can be seen in the morning, at sunset and at night.","Guests compare three kinds of villa, check the season month by month and fill in a booking form for their nights."],
+ Qatra:["Perfume is hard to sell on a screen because nobody can smell it.","I gave each perfume a place in Qatar and used light and colour to suggest its character. A picker then asks what the visitor is dressing for and narrows the choice.","They choose the perfume, glass and stopper, see their name on the bottle in English or Arabic, and add it to a bag."],
+ Petroua:["Someone ordering a handmade floor needs to see their own version of it before they commit.","The same stones build every picture on the page, so visitors understand the craft before they reach the order tools. A bench lets them lay a few stones themselves.","They choose a pattern, a set of stones and a room size, spell a nameplate in English or Greek, or book a class."]
 };
 const work = [
- ["Angeethi","Restaurant concept · 3D animation","angeethi-restaurant-ochre","A 3D karahi cooks as visitors scroll. I kept ordering separate from the animation so diners can build a basket and send it to the restaurant through WhatsApp.","#52241b","#ffce90","01"],
- ["Singhaar","Salon concept · Next.js","singhaar-salon","Bridal packages are hard to compare across separate pages. I placed them side by side and let visitors request a booking by wedding date or appointment time.","#ecd4cd","#64242b","02"],
- ["NexaFlow","Web design studio · Next.js","nexaflow-brown","Small business owners want to see the work before committing. I put a live preview beside the offer and linked each example to a working website.","#193f39","#ceeedc","03"],
- ["Ledgerly","Finance dashboard · TypeScript","leg-flax","I grouped the key financial figures above transaction details so users can scan their position before looking into individual payments.","#d7dfec","#1f3658","04"]
+ ["Għajn","Boat trips in Malta · 3D concept","ghajn-boat-days","A painted fishing boat carries visitors around Malta as they scroll, from dawn in Marsaxlokk to night in Valletta. They can pick its colour and name before it sets off.","#f3cd6b","#16324a","ghajn","A yellow, green and blue Maltese fishing boat in a harbour at dawn"],
+ ["Iruvai","Private island in the Maldives · 3D concept","iruvai-island","Scrolling takes visitors from a seaplane at 600 metres down to the island, through a villa’s glass floor and along the reef. An altimeter shows the height or depth and opens the menu.","#0c3f66","#d3ecf8","iruvai","A seaplane above clouds and turquoise atolls"],
+ ["Qatra","Perfume house in Qatar · 3D concept","qatra-perfume-vert","One glass bottle stands still while Qatar changes around it, from sunrise on the dunes to the first rain. Shoppers can put a name on it in English or Arabic.","#f1cbb8","#5c1f27","qatra","A glass perfume bottle on a desert dune at sunrise"],
+ ["Petroua","Mosaic studio in Cyprus · 3D concept","petroua-mosaics","Thousands of small stones lift off as visitors scroll and settle into the next picture. The same stones then lay out a floor or a nameplate the visitor designs.","#c3e0ea","#153f57","petroua","A dolphin made of blue glass stones leaping out of a mosaic sea"]
 ];
 const more = [
- ["Hajjam","hajjam-barbers"],["Harkat","harkat-physio"],["Phulkari","phulkari-restaurant"],["Jharoka","jharoka-cafe"],["Corehaus","premium-corehaus-landing-page"],["Gin Palau","luxury-gin-palau-landing-page"],["Chicago’s Pizza Factory","chicago-s"],["Vitae Fisioteràpia","vitae-fisioterpia-website"],["Sira","premium-sira-bar-landing-page"],["Viñals Gourmet","vi-als-gourmet"],["Luxe Haven","salon-code-xg6g"],["Serene","serena-nine-sooty"],["Bloom & Bark","bloom-bark"]
+ ["Angeethi","angeethi-restaurant-ochre"],["Singhaar","singhaar-salon"],["NexaFlow","nexaflow-brown"],["Ledgerly","leg-flax"],["Hajjam","hajjam-barbers"],["Harkat","harkat-physio"],["Phulkari","phulkari-restaurant"],["Jharoka","jharoka-cafe"],["Corehaus","premium-corehaus-landing-page"],["Gin Palau","luxury-gin-palau-landing-page"],["Chicago’s Pizza Factory","chicago-s"],["Vitae Fisioteràpia","vitae-fisioterpia-website"],["Sira","premium-sira-bar-landing-page"],["Viñals Gourmet","vi-als-gourmet"],["Luxe Haven","salon-code-xg6g"],["Serene","serena-nine-sooty"],["Bloom & Bark","bloom-bark"]
 ];
 function Projects(){
  return <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-10">
  <Label id="work" />
  <h2 className="my-7 text-4xl font-bold tracking-tight md:text-6xl">Design choices <i className="font-serif font-normal text-terracotta-deep">in practice.</i></h2>
- <div className="grid items-start gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg])=>
- <article key={slug} className="flex flex-col rounded-3xl p-6 sm:p-9" style={{background:bg,color:fg}}>
- <div className="flex justify-between text-sm">{kind}</div>
- <h3 className="mt-10 mb-4 font-serif text-4xl sm:text-5xl">{name}</h3>
+ <div className="grid items-start gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg,img,alt])=>
+ <article key={slug} className="group flex flex-col overflow-hidden rounded-3xl" style={{background:bg,color:fg}}>
+ <a className="block overflow-hidden" href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"><img src={'/images/work-'+img+'.webp'} alt={alt} width={1080} height={567} loading="lazy" decoding="async" className="aspect-[40/21] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"/></a>
+ <div className="flex grow flex-col p-6 sm:p-9">
+ <div className="text-sm">{kind}</div>
+ <h3 className="mt-5 mb-4 font-serif text-4xl sm:text-5xl">{name}</h3>
  <p className="mb-7 max-w-lg leading-relaxed">{copy}</p><div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/25 pt-3 text-sm font-bold">
  <a className="inline-flex items-center gap-1 py-3 underline underline-offset-4" aria-label={'Visit '+name+' in a new tab'} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer">Visit site <ArrowUpRight size={16}/></a>
  <details className="case"><summary className="cursor-pointer py-3" aria-label={name+' case study'}>Case study</summary>
  {cases[name].map((text,i)=><div key={i} className="mt-4"><h4 className="uppercase tracking-widest text-xs">{['Challenge','Design approach','User flow'][i]}</h4><p className="mt-2 text-base font-normal leading-relaxed">{text}</p></div>)}</details>
- </div></article>)}</div>
+ </div></div></article>)}</div>
  <details className="mt-6 border-y border-line py-5"><summary className="cursor-pointer font-semibold">Explore {more.length} more projects</summary>
  <div className="mt-5 grid gap-x-10 sm:grid-cols-2">{more.map(([name,slug])=><a key={slug} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noreferrer" className="flex justify-between border-t border-line py-4 hover:text-terracotta-deep">{name}<ArrowUpRight size={18}/></a>)}</div></details>
 </section>
