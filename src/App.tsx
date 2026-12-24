@@ -22,12 +22,14 @@ const title="my-7 text-4xl font-bold tracking-tight md:text-6xl";
 const accent="font-serif font-normal italic text-terracotta-deep";
 const linkedin="https://www.linkedin.com/in/aawaiz-ijaz-dev/";
 const cases: Record<string,string[]> = {
+ "Shahrah N35":["Nobody buys a supercar from a photo gallery. They want to start it, look inside and see where it can take them.","I made the gear lever the menu: P for the garage, N to rev the engine, D for the drive, M to build one and R to reserve. Sound starts only when the visitor presses the start button.","They look around the car, drive the Karakoram Highway, choose paint, wheels, cabin and number plate while the price updates, then fill in a form for a test drive."],
  "Għajn":["A price list and a few photos don’t tell a visitor what a day on the water is like.","I built one continuous 3D route instead of separate photo sections. Visitors paint the boat first, so the one they follow down the page is their own.","After the journey they compare three trips, choose a wind to see which coast is calm that day, then fill in a short booking form."],
  Iruvai:["A guest choosing a villa on a far-off island can’t walk around first, and separate photos don’t show how the place fits together.","I joined the arrival, the villa and the reef into one 3D scene. The water changes colour with depth, and the villa can be seen in the morning, at sunset and at night.","Guests compare three kinds of villa, check the season month by month and fill in a booking form for their nights."],
  Qatra:["Perfume is hard to sell on a screen because nobody can smell it.","I gave each perfume a place in Qatar and used light and colour to suggest its character. A picker then asks what the visitor is dressing for and narrows the choice.","They choose the perfume, glass and stopper, see their name on the bottle in English or Arabic, and add it to a bag."],
  Petroua:["Someone ordering a handmade floor needs to see their own version of it before they commit.","The same stones build every picture on the page, so visitors understand the craft before they reach the order tools. A bench lets them lay a few stones themselves.","They choose a pattern, a set of stones and a room size, spell a nameplate in English or Greek, or book a class."]
 };
 const work = [
+ ["Shahrah N35","Supercar maker in Lahore · 3D concept","shahrah-n35","Visitors start the engine, open the doors and drive an invented supercar up the Karakoram Highway, from the tunnels at Attabad to the Chinese border and home at night. The engine sound and the exhaust flames follow the pedal.","#12291f","#e4efe6","shahrah","A dark green supercar driving between golden poplars towards the mountains at Passu"],
  ["Għajn","Boat trips in Malta · 3D concept","ghajn-boat-days","A painted fishing boat carries visitors around Malta as they scroll, from dawn in Marsaxlokk to night in Valletta. They can pick its colour and name before it sets off.","#f3cd6b","#16324a","ghajn","A yellow, green and blue Maltese fishing boat in a harbour at dawn"],
  ["Iruvai","Private island in the Maldives · 3D concept","iruvai-island","Scrolling takes visitors from a seaplane at 600 metres down to the island, through a villa’s glass floor and along the reef. An altimeter shows the height or depth and opens the menu.","#0c3f66","#d3ecf8","iruvai","A seaplane above clouds and turquoise atolls"],
  ["Qatra","Perfume house in Qatar · 3D concept","qatra-perfume-vert","One glass bottle stands still while Qatar changes around it, from sunrise on the dunes to the first rain. Shoppers can put a name on it in English or Arabic.","#f1cbb8","#5c1f27","qatra","A glass perfume bottle on a desert dune at sunrise"],
@@ -40,13 +42,13 @@ function Projects(){
  return <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-10">
  <Label id="work" />
  <h2 className="my-7 text-4xl font-bold tracking-tight md:text-6xl">Design choices <i className="font-serif font-normal text-terracotta-deep">in practice.</i></h2>
- <div className="grid items-start gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg,img,alt])=>
- <article key={slug} className="group flex flex-col overflow-hidden rounded-3xl" style={{background:bg,color:fg}}>
- <a className="block overflow-hidden" href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"><img src={'/images/work-'+img+'.webp'} alt={alt} width={1080} height={567} loading="lazy" decoding="async" className="aspect-[40/21] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"/></a>
+ <div className="grid items-start gap-5 md:grid-cols-2">{work.map(([name,kind,slug,copy,bg,fg,img,alt],n)=>
+ <article key={slug} className={"group flex flex-col overflow-hidden rounded-3xl"+(n?"":" md:col-span-2")} style={{background:bg,color:fg}}>
+ <a className="block overflow-hidden" href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true"><img src={'/images/work-'+img+'.webp'} alt={alt} width={n?1080:1800} height={n?567:818} loading="lazy" decoding="async" className={(n?"":"md:aspect-[11/5] ")+"aspect-[40/21] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"}/></a>
  <div className="flex grow flex-col p-6 sm:p-9">
  <div className="text-sm">{kind}</div>
  <h3 className="mt-5 mb-4 font-serif text-4xl sm:text-5xl">{name}</h3>
- <p className="mb-7 max-w-lg leading-relaxed">{copy}</p><div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/25 pt-3 text-sm font-bold">
+ <p className={"mb-7 leading-relaxed "+(n?"max-w-lg":"max-w-2xl")}>{copy}</p><div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-current/25 pt-3 text-sm font-bold">
  <a className="inline-flex items-center gap-1 py-3 underline underline-offset-4" aria-label={'Visit '+name+' in a new tab'} href={'https://'+slug+'.vercel.app/'} target="_blank" rel="noopener noreferrer">Visit site <ArrowUpRight size={16}/></a>
  <details className="case"><summary className="cursor-pointer py-3" aria-label={name+' case study'}>Case study</summary>
  {cases[name].map((text,i)=><div key={i} className="mt-4"><h4 className="uppercase tracking-widest text-xs">{['Challenge','Design approach','User flow'][i]}</h4><p className="mt-2 text-base font-normal leading-relaxed">{text}</p></div>)}</details>

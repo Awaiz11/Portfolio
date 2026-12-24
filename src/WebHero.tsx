@@ -6,7 +6,7 @@ const WHATSAPP_URL = "https://wa.me/923354679492";
 
 const stats = [
   { value: "2+", label: "Years of experience" },
-  { value: "21", label: "Selected projects" },
+  { value: "22", label: "Selected projects" },
   { value: "2", label: "MERN training (yrs)" },
   { value: "2024", label: "Freelancing since" },
 ];
